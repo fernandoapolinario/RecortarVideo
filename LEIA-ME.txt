@@ -1,10 +1,10 @@
 RECORTAR VIDEO - Windows 11
 
 Instalar: extraia o zip e de duplo clique em instalar.bat
-          (se o FFmpeg nao existir, ele e instalado pelo winget).
+          (o FFmpeg e o SDK do .NET 10 sao instalados pelo winget se faltarem).
 Usar:     botao direito no video > Mostrar mais opcoes > Recortar
           (ou Shift + botao direito, que abre direto o menu completo).
-Remover:  desinstalar.bat  (o FFmpeg continua instalado)
+Remover:  desinstalar.bat  (o FFmpeg e o .NET continuam instalados)
 
 Atalhos:  Espaco tocar/pausar | I marcar inicio | O marcar fim
           Setas 1s (Shift 5s) | , e . voltar/avancar 1 quadro (ou Ctrl+setas)

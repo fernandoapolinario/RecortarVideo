@@ -1,4 +1,4 @@
-// Recortar Vídeo - C# 5 / WPF (compila com o csc.exe que já vem no Windows)
+// Recortar Vídeo - C# / WPF (.NET 10)
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

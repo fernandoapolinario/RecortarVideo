@@ -1,7 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:LOCALAPPDATA 'RecortarVideo'
-$fw = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
-if (-not (Test-Path "$fw\csc.exe")) { $fw = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319' }
 
 function Find-FFmpeg {
     $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' +
@@ -22,14 +20,32 @@ if (-not $ff) {
     if (-not $ff) { throw 'Nao consegui instalar o FFmpeg.' }
 }
 
+# compilar exige o SDK do .NET 10 ou mais novo; rodar exige o Desktop Runtime 10 (ja incluso no SDK 10)
+$dotnet = Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
+function Test-Sdk {
+    if (-not (Test-Path $dotnet)) { return $false }
+    return [bool](& $dotnet --list-sdks | Where-Object { $_ -match '^(\d+)\.' -and [int]$Matches[1] -ge 10 })
+}
+function Test-Runtime {
+    if (-not (Test-Path $dotnet)) { return $false }
+    return [bool](& $dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.WindowsDesktop\.App 10\.' })
+}
+
+if (-not (Test-Sdk)) {
+    Write-Host 'Instalando o SDK do .NET 10 (winget)...'
+    winget install --id Microsoft.DotNet.SDK.10 -e
+    if (-not (Test-Sdk)) { throw 'Nao consegui instalar o SDK do .NET 10.' }
+}
+if (-not (Test-Runtime)) {
+    Write-Host 'Instalando o .NET 10 Desktop Runtime (winget)...'
+    winget install --id Microsoft.DotNet.DesktopRuntime.10 -e
+    if (-not (Test-Runtime)) { throw 'Nao consegui instalar o .NET 10 Desktop Runtime.' }
+}
+
 Write-Host 'Compilando...'
 New-Item -ItemType Directory -Force $dest | Out-Null
 $exe = Join-Path $dest 'RecortarVideo.exe'
-& "$fw\csc.exe" /nologo /target:winexe /optimize+ /codepage:65001 "/out:$exe" `
-    "/win32icon:$(Join-Path $PSScriptRoot 'icone.ico')" `
-    "/r:$fw\WPF\PresentationFramework.dll" "/r:$fw\WPF\PresentationCore.dll" `
-    "/r:$fw\WPF\WindowsBase.dll" "/r:$fw\System.Xaml.dll" `
-    (Join-Path $PSScriptRoot 'RecortarVideo.cs') (Join-Path $PSScriptRoot 'Upscaler.cs')
+& $dotnet publish (Join-Path $PSScriptRoot 'RecortarVideo.csproj') -c Release -o $dest --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw 'Falha na compilacao (feche o programa se estiver aberto).' }
 [IO.File]::WriteAllText((Join-Path $dest 'ffmpeg.txt'), $ff, (New-Object Text.UTF8Encoding($false)))
 

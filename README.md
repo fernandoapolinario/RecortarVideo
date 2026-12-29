@@ -18,7 +18,7 @@ Formatos no menu de contexto: `.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`, `.wmv`, `
 
 ## Instalação
 
-Requisitos: Windows 11 e, se o FFmpeg ainda não estiver instalado, o `winget`.
+Requisitos: Windows 11, internet e o `winget`, usado para instalar o que faltar (SDK do .NET 10 e FFmpeg).
 
 1. Baixe o projeto em **Code > Download ZIP** e extraia, ou clone:
 
@@ -28,7 +28,7 @@ Requisitos: Windows 11 e, se o FFmpeg ainda não estiver instalado, o `winget`.
 
 2. Dê duplo clique em `instalar.bat`.
 
-O instalador obtém o FFmpeg pelo `winget` se for preciso, compila o programa em `%LOCALAPPDATA%\RecortarVideo` e adiciona a opção ao menu do botão direito.
+O instalador obtém o FFmpeg e o SDK do .NET 10 pelo `winget` se for preciso, compila o programa em `%LOCALAPPDATA%\RecortarVideo` e adiciona a opção ao menu do botão direito.
 
 ### Upscale por IA (opcional)
 
@@ -36,7 +36,7 @@ Depois do `instalar.bat`, rode `instalar-upscale.bat`. Ele baixa o Real-ESRGAN d
 
 ### Desinstalação
 
-Rode `desinstalar.bat`. O FFmpeg continua instalado.
+Rode `desinstalar.bat`. O FFmpeg e o .NET continuam instalados.
 
 ## Como usar
 
@@ -90,7 +90,7 @@ O upscale não funciona com vídeos HDR, e o resultado pode ter no máximo 8192 
 
 ## Tecnologias
 
-- **C# 5 e WPF (.NET Framework 4)**: programa e interface. É compilado pelo `csc.exe` que já vem no Windows, sem Visual Studio nem SDK.
+- **C# e WPF (.NET 10)**: programa e interface. Compile com `dotnet build` (SDK do .NET 10 ou mais novo).
 - **[FFmpeg](https://ffmpeg.org/) e FFprobe**: leitura, corte, codificação, miniaturas e prévia.
 - **[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (ncnn/Vulkan)**: upscale por IA na placa de vídeo.
 - **PowerShell e Batch**: instalação e desinstalação.
@@ -100,6 +100,7 @@ O upscale não funciona com vídeos HDR, e o resultado pode ter no máximo 8192 
 
 | Arquivo | Conteúdo |
 | --- | --- |
+| `RecortarVideo.csproj` | Projeto .NET 10 |
 | `RecortarVideo.cs` | Janela, linha do tempo, prévia e exportação |
 | `Upscaler.cs` | Upscale por IA, em blocos de quadros |
 | `instalar.*` / `desinstalar.*` | Instalação e remoção |
