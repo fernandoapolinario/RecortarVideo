@@ -1,0 +1,28 @@
+RECORTAR VIDEO - Windows 11
+
+Instalar: extraia o zip e de duplo clique em instalar.bat
+          (se o FFmpeg nao existir, ele e instalado pelo winget).
+Usar:     botao direito no video > Mostrar mais opcoes > Recortar
+          (ou Shift + botao direito, que abre direto o menu completo).
+Remover:  desinstalar.bat  (o FFmpeg continua instalado)
+
+Atalhos:  Espaco tocar/pausar | I marcar inicio | O marcar fim
+          Setas 1s (Shift 5s) | , e . voltar/avancar 1 quadro (ou Ctrl+setas)
+          M mudo na previa
+          Ctrl+S salvar copia | Ctrl+Shift+S sobrescrever | Esc fechar
+
+Corte preciso DESLIGADO: instantaneo, sem perda; o inicio pode voltar ate o
+quadro-chave anterior (alguns segundos).
+Corte preciso LIGADO: exato, mas recodifica o video.
+
+Sobrescrever: sem confirmacao. O original vai para a Lixeira quando o disco
+tem Lixeira; em rede/pendrive, ou se for grande demais, e apagado de vez.
+
+Som: o botao Som/Mudo vale so para a previa. Para o arquivo ficar sem
+audio, marque "Salvar sem audio".
+
+Quadro a quadro: para o arquivo sair no quadro exato, ligue "Corte preciso".
+
+Upscale por IA (opcional): rode instalar.bat e depois instalar-upscale.bat,
+que baixa o Real-ESRGAN do GitHub oficial. Precisa de placa de video com
+Vulkan. So o trecho entre as alcas e processado e salvo.
